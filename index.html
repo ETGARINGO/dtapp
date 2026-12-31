@@ -2,29 +2,38 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Let's Talk — Dating & Connections</title>
 
   <!-- Inline SVG App Icon (No external file required) -->
   <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff4d79'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M50 75s-26-15.6-26-33c0-8.4 6.6-15 15-15 4.8 0 9.1 2.3 11 5.9 1.9-3.6 6.2-5.9 11-5.9 8.4 0 15 6.6 15 15 0 17.4-26 33-26 33z' fill='%23ffffff'/%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff4d79'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M50 75s-26-15.6-26-33c0-8.4 6.6-15 15-15 4.8 0 9.1 2.3 11 5.9 1.9-3.6 6.2-5.9 11-5.9 8.4 0 15 6.6 15 15 0 17.4-26 33-26 33z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="site.webmanifest">
 
   <!-- iOS / Home Screen App Meta -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Let's Talk">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
   <!-- Android / Theme Color -->
   <meta name="theme-color" content="#14081c">
   <meta name="mobile-web-app-capable" content="yes">
 
+  <!-- Search engines -->
+  <meta name="description" content="Let's Talk is a dating app for adults in the Philippines. Match, chat, go on blind dates, join events and make voice or video calls. Free to join, 18 and over.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://talk.web247.online/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Let's Talk","url":"https://talk.web247.online/","applicationCategory":"SocialNetworkingApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"}}</script>
+
   <!-- Link Preview Icons -->
+  <meta property="og:url" content="https://talk.web247.online/">
+  <meta property="og:image" content="https://talk.web247.online/share.png">
   <meta property="og:title" content="Let's Talk">
   <meta property="og:description" content="Let's Talk — Meaningful Conversations & Real Matches">
   <meta property="og:type" content="website">
 
   <!-- Twitter / X Card Preview -->
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Let's Talk">
   <meta name="twitter:description" content="Let's Talk — Meaningful Conversations & Real Matches">
 
@@ -64,10 +73,11 @@
     /* Full-screen iframe locked inside DNS wrapper */
     iframe {
       position: fixed;
-      inset: 0;
+      left: 0;
+      top: env(safe-area-inset-top, 0px);
       width: 100%;
-      height: 100%;
-      height: 100dvh;
+      height: calc(100% - env(safe-area-inset-top, 0px));
+      height: calc(100dvh - env(safe-area-inset-top, 0px));
       border: none;
       background: var(--bg-dark);
       opacity: 0;
@@ -429,6 +439,9 @@
       pointer-events: none;
     }
 
+    /* The app hides the button during voice and video calls */
+    body.incall #assistiveBtn, body.incall #installSheet { display: none; }
+
     /* Install Drawer */
     #installSheet {
       position: fixed;
@@ -677,15 +690,14 @@
   <!-- Shield overlay so iframe doesn't capture drag events -->
   <div id="dragShield" aria-hidden="true"></div>
 
-  <!-- Always-in-frame App (No allow-top-navigation so it stays inside your DNS) -->
+  <!-- The app, loaded from this same domain. Google's page blocks the camera; this one does not. -->
   <iframe
     id="appFrame"
-    src="https://script.google.com/macros/s/AKfycbyUIFGzWTKbKmK0odHXelgGzsc8cxNyEj_Xd0d8YaebHVGsComQJR5mYQqi5NLEkhp5aQ/exec"
-    sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox"
-    allow="fullscreen; camera; microphone; geolocation; clipboard-write"
-    allowfullscreen
-    referrerpolicy="no-referrer-when-downgrade">
+    title="Let's Talk"
+    allow="camera; microphone; autoplay; fullscreen; picture-in-picture; clipboard-write; web-share"
+    allowfullscreen>
   </iframe>
+  <noscript><p style="padding:2em">Let's Talk needs JavaScript. <a href="about.html">Read about the app</a></p></noscript>
 
   <!-- AssistiveTouch-Style Floating Download Button -->
   <button
@@ -748,7 +760,17 @@
       maybeShowAssistBtn();
     }
 
+    // Pass on invite codes and remember where the visitor came from
+    const query = new URLSearchParams(window.location.search);
+    if (!query.get('src') && !query.get('utm_source') && document.referrer) {
+      try {
+        const from = new URL(document.referrer).hostname.replace(/^www\./, '');
+        if (from !== window.location.hostname) query.set('src', from);
+      } catch (e) {}
+    }
+
     iframe.addEventListener('load', () => setTimeout(showApp, 900));
+    iframe.src = 'app.html' + (query.toString() ? '?' + query : '');
     setTimeout(showApp, 3400);
 
     // Keep user inside current DNS history state
@@ -759,41 +781,7 @@
       });
     } catch (e) {}
 
-    // Inline Web App Manifest
     const baseUrl = window.location.href.split('?')[0].split('#')[0];
-    const iconDataUri = document.getElementById('favicon').href;
-    const manifest = {
-      name: "Let's Talk",
-      short_name: "Let's Talk",
-      description: "Let's Talk — Dating & Meaningful Connections",
-      start_url: baseUrl,
-      display: 'standalone',
-      background_color: '#0f0718',
-      theme_color: '#14081c',
-      orientation: 'portrait',
-      icons: [
-        { src: iconDataUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-        { src: iconDataUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-      ]
-    };
-    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-    const manifestLink = document.createElement('link');
-    manifestLink.rel = 'manifest';
-    manifestLink.href = URL.createObjectURL(manifestBlob);
-    document.head.appendChild(manifestLink);
-
-    // Inline Service Worker attempt
-    if ('serviceWorker' in navigator) {
-      const swCode = `
-        self.addEventListener('install', () => self.skipWaiting());
-        self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
-        self.addEventListener('fetch', (e) => e.respondWith(fetch(e.request)));
-      `;
-      try {
-        const swUrl = URL.createObjectURL(new Blob([swCode], { type: 'text/javascript' }));
-        navigator.serviceWorker.register(swUrl).catch(() => {});
-      } catch (e) {}
-    }
 
     // Floating AssistiveTouch & Quick Install Logic
     const assistiveBtn = document.getElementById('assistiveBtn');
@@ -832,7 +820,7 @@
       },
       ios: {
         label: 'Detected: iOS (iPhone / iPad)',
-        cta: "Install Let's Talk",
+        cta: 'Show me how',
         steps: [
           'Open this page in Safari.',
           'Tap the Share button (↑) at the bottom bar.',
@@ -1041,9 +1029,7 @@
       }
 
       if (currentMode === 'ios') {
-        const webloc = `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>URL</key><string>${baseUrl}</string></dict></plist>`;
-        triggerDownload('Lets-Talk.webloc', webloc, 'application/xml');
-        statusMsg.textContent = 'Shortcut saved. For an app icon, use Safari Share → Add to Home Screen.';
+        statusMsg.textContent = 'In Safari, tap Share, then Add to Home Screen.';
         return;
       }
 
