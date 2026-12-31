@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Let's Talk — Dating & Connections</title>
+
+  <!-- Inline SVG App Icon (No external file required) -->
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff4d79'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M50 75s-26-15.6-26-33c0-8.4 6.6-15 15-15 4.8 0 9.1 2.3 11 5.9 1.9-3.6 6.2-5.9 11-5.9 8.4 0 15 6.6 15 15 0 17.4-26 33-26 33z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff4d79'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M50 75s-26-15.6-26-33c0-8.4 6.6-15 15-15 4.8 0 9.1 2.3 11 5.9 1.9-3.6 6.2-5.9 11-5.9 8.4 0 15 6.6 15 15 0 17.4-26 33-26 33z' fill='%23ffffff'/%3E%3C/svg%3E">
+
+  <!-- iOS / Home Screen App Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Let's Talk">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Android / Theme Color -->
+  <meta name="theme-color" content="#14081c">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Link Preview Icons -->
+  <meta property="og:title" content="Let's Talk">
+  <meta property="og:description" content="Let's Talk — Meaningful Conversations & Real Matches">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter / X Card Preview -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Let's Talk">
+  <meta name="twitter:description" content="Let's Talk — Meaningful Conversations & Real Matches">
+
+  <style>
+    :root {
+      --bg-dark: #0f0718;
+      --bg-plum: #1e0b2e;
+      --rose-400: #fb7185;
+      --rose-500: #ff4d79;
+      --violet-500: #8b5cf6;
+      --pink-glow: rgba(255, 77, 121, 0.35);
+      --violet-glow: rgba(139, 92, 246, 0.28);
+      --text-main: #fdf2f8;
+      --text-muted: #d8b4fe;
+      --slate-400: #cbd5e1;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-screen iframe locked inside DNS wrapper */
+    iframe {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: none;
+      background: var(--bg-dark);
+      opacity: 0;
+      transform: scale(0.985);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+
+    iframe.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Shield overlay while dragging so iframe doesn't steal pointer events */
+    #dragShield {
+      position: fixed;
+      inset: 0;
+      z-index: 8850;
+      display: none;
+      cursor: grabbing;
+      touch-action: none;
+    }
+
+    #dragShield.active {
+      display: block;
+    }
+
+    /* ============================================
+       Animated Dating App Splash Screen
+       ============================================ */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 77, 121, 0.28), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(139, 92, 246, 0.26), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.12), transparent 60%),
+        linear-gradient(145deg, #0f0718 0%, #1c0a2b 52%, #0c0514 100%);
+      background-size: 160% 160%;
+      animation: bgShift 9s ease-in-out infinite alternate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.65s var(--ease-out-expo), visibility 0.65s ease;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Floating Ambient Hearts Layer */
+    .hearts-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -56px;
+      left: var(--x, 50%);
+      font-size: var(--size, 24px);
+      color: var(--color, #ff4d79);
+      filter: drop-shadow(0 0 12px rgba(255, 77, 121, 0.5));
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: heartFloat var(--duration, 7.5s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes heartFloat {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.7) rotate(-10deg);
+        opacity: 0;
+      }
+      18% { opacity: var(--alpha, 0.55); }
+      50% {
+        transform: translate3d(var(--drift, 20px), -54vh, 0) scale(1.08) rotate(12deg);
+        opacity: var(--alpha, 0.55);
+      }
+      85% { opacity: var(--alpha, 0.45); }
+      100% {
+        transform: translate3d(calc(var(--drift, 20px) * -0.5), -115vh, 0) scale(0.85) rotate(-8deg);
+        opacity: 0;
+      }
+    }
+
+    /* Center Glassmorphism Card */
+    .splash-card {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 42px 44px 36px;
+      border-radius: 30px;
+      background: rgba(24, 10, 38, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.48),
+        0 0 40px rgba(255, 77, 121, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      animation: cardEnter 0.85s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(20px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .logo-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .logo-wrap::before,
+    .logo-wrap::after {
+      content: "";
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 32px;
+      border: 1.5px solid rgba(255, 77, 121, 0.45);
+      animation: haloPulse 2.4s ease-out infinite;
+    }
+
+    .logo-wrap::after {
+      animation-delay: 1.2s;
+      border-color: rgba(139, 92, 246, 0.4);
+    }
+
+    .logo-icon {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #ff4d79 0%, #c026d3 55%, #8b5cf6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 14px 34px rgba(255, 77, 121, 0.36),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      animation: heartBeat 2.2s ease-in-out infinite;
+    }
+
+    .logo-icon svg {
+      width: 48px;
+      height: 48px;
+      fill: #ffffff;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.2));
+    }
+
+    @keyframes haloPulse {
+      0% { transform: scale(0.82); opacity: 0.85; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.07); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.05); }
+    }
+
+    .brand-name {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: linear-gradient(90deg, #ffffff 0%, #fda4af 50%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+
+    .brand-tagline {
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .match-status {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 15px 6px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff4d79;
+      box-shadow: 0 0 10px #ff4d79;
+      animation: dotPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .splash-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #fce7f3;
+    }
+
+    .splash-loader {
+      margin-top: 20px;
+      width: 200px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .splash-loader-bar {
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff4d79, #f472b6, #8b5cf6);
+      border-radius: 999px;
+      animation: slideBar 1.35s var(--ease-out-expo) infinite;
+    }
+
+    @keyframes slideBar {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(330%); }
+    }
+
+    /* ============================================
+       AssistiveTouch Floating Button
+       ============================================ */
+    #assistiveBtn {
+      position: fixed;
+      right: 14px;
+      bottom: 84px;
+      z-index: 8900;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(24, 10, 38, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.4),
+        0 0 18px rgba(255, 77, 121, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.85);
+      transition:
+        opacity 0.35s ease,
+        transform 0.25s var(--ease-out-expo),
+        left 0.32s var(--ease-out-expo),
+        top 0.32s var(--ease-out-expo),
+        background-color 0.25s ease;
+    }
+
+    #assistiveBtn.show {
+      opacity: 0.6;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    #assistiveBtn.show.active,
+    #assistiveBtn.show:hover,
+    #assistiveBtn.show:focus-visible {
+      opacity: 1;
+      background: rgba(24, 10, 38, 0.94);
+      outline: none;
+    }
+
+    #assistiveBtn.dragging {
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      cursor: grabbing;
+      opacity: 1;
+      transform: scale(1.07);
+    }
+
+    .at-ring-outer {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 77, 121, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .at-ring-mid {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff4d79 0%, #8b5cf6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(255, 77, 121, 0.4);
+    }
+
+    .at-ring-mid svg {
+      width: 18px;
+      height: 18px;
+      fill: #ffffff;
+      pointer-events: none;
+    }
+
+    .at-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff4d79 0%, #f472b6 100%);
+      color: #ffffff;
+      border: 2px solid var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    /* Install Drawer */
+    #installSheet {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      width: calc(100% - 36px);
+      max-width: 368px;
+      background: rgba(20, 8, 32, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 18px;
+      border-radius: 22px;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 77, 121, 0.12);
+      z-index: 9000;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.97);
+      transition: opacity 0.3s var(--ease-out-expo), transform 0.3s var(--ease-out-expo);
+    }
+
+    #installSheet.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .sheet-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff4d79 0%, #8b5cf6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sheet-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: #ffffff;
+    }
+
+    .sheet-title {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sheet-title strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .sheet-title span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    #closeSheet {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--slate-400);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    #closeSheet:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .device-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .device-btn {
+      background: transparent;
+      color: #e9d5ff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .device-btn.active {
+      background: linear-gradient(135deg, #ff4d79 0%, #8b5cf6 100%);
+      color: #ffffff;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #f3e8ff;
+    }
+
+    .step-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 77, 121, 0.28);
+      color: #fda4af;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .sheet-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #primaryActionBtn {
+      flex: 1;
+      background: linear-gradient(135deg, #ff4d79 0%, #8b5cf6 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(255, 77, 121, 0.28);
+    }
+
+    #primaryActionBtn:hover { filter: brightness(1.06); }
+    #primaryActionBtn:active { transform: scale(0.98); }
+
+    #hideForeverBtn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e9d5ff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #statusMsg {
+      margin-top: 9px;
+      font-size: 11px;
+      color: #fda4af;
+      text-align: center;
+      min-height: 14px;
+    }
+
+    @media (max-width: 420px) {
+      .splash-card {
+        padding: 34px 28px 28px;
+        width: calc(100% - 40px);
+      }
+      #installSheet {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%) translateY(16px) scale(0.97);
+        width: calc(100% - 24px);
+      }
+      #installSheet.open {
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .floating-heart, .logo-wrap::before, .logo-wrap::after, .logo-icon, .status-dot, .splash-loader-bar, .splash-card, #splash {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash">
+    <div class="hearts-layer" aria-hidden="true">
+      <div class="floating-heart" style="--x: 8%; --size: 20px; --duration: 7.2s; --delay: 0s; --drift: 18px; --alpha: 0.45; --color: #ff4d79;">♥</div>
+      <div class="floating-heart" style="--x: 22%; --size: 28px; --duration: 8.4s; --delay: 1.1s; --drift: -20px; --alpha: 0.35; --color: #f472b6;">♥</div>
+      <div class="floating-heart" style="--x: 38%; --size: 18px; --duration: 6.8s; --delay: 2.2s; --drift: 14px; --alpha: 0.4; --color: #a78bfa;">♥</div>
+      <div class="floating-heart" style="--x: 56%; --size: 30px; --duration: 8.1s; --delay: 0.5s; --drift: -18px; --alpha: 0.32; --color: #fb7185;">♥</div>
+      <div class="floating-heart" style="--x: 74%; --size: 24px; --duration: 7.6s; --delay: 1.7s; --drift: 22px; --alpha: 0.48; --color: #ff4d79;">♥</div>
+      <div class="floating-heart" style="--x: 89%; --size: 22px; --duration: 7.1s; --delay: 2.8s; --drift: -16px; --alpha: 0.38; --color: #c084fc;">♥</div>
+    </div>
+
+    <div class="splash-card">
+      <div class="logo-wrap">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="brand-name">Let's Talk</div>
+      <div class="brand-tagline">Where Real Connections Begin</div>
+
+      <div class="match-status">
+        <div class="status-dot" aria-hidden="true"></div>
+        <div class="splash-label">Finding your vibe...</div>
+      </div>
+
+      <div class="splash-loader">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shield overlay so iframe doesn't capture drag events -->
+  <div id="dragShield" aria-hidden="true"></div>
+
+  <!-- Always-in-frame App (No allow-top-navigation so it stays inside your DNS) -->
+  <iframe
+    id="appFrame"
+    src="https://script.google.com/macros/s/AKfycbyUIFGzWTKbKmK0odHXelgGzsc8cxNyEj_Xd0d8YaebHVGsComQJR5mYQqi5NLEkhp5aQ/exec"
+    sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox"
+    allow="fullscreen; camera; microphone; geolocation; clipboard-write"
+    allowfullscreen
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+
+  <!-- AssistiveTouch-Style Floating Download Button -->
+  <button
+    id="assistiveBtn"
+    type="button"
+    aria-label="Quick Install Let's Talk"
+    title="Tap to install · Drag to move"
+  >
+    <span class="at-ring-outer" aria-hidden="true">
+      <span class="at-ring-mid">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </span>
+    </span>
+    <span class="at-badge" aria-hidden="true">↓</span>
+  </button>
+
+  <!-- Install Guide Drawer -->
+  <div id="installSheet" role="dialog" aria-label="Quick Install Let's Talk">
+    <div class="sheet-top">
+      <div class="sheet-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div class="sheet-title">
+        <strong>Install Let's Talk</strong>
+        <span id="detectedMode">Auto-detected device</span>
+      </div>
+      <button id="closeSheet" type="button" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="device-pills" role="tablist" aria-label="Choose device">
+      <button class="device-btn" data-mode="android" type="button">Android</button>
+      <button class="device-btn" data-mode="ios" type="button">iOS</button>
+      <button class="device-btn" data-mode="windows" type="button">Windows</button>
+      <button class="device-btn" data-mode="any" type="button">Other</button>
+    </div>
+
+    <ol class="steps-list" id="stepsList"></ol>
+
+    <div class="sheet-footer">
+      <button id="primaryActionBtn" type="button">Install Let's Talk</button>
+      <button id="hideForeverBtn" type="button">Hide</button>
+    </div>
+    <div id="statusMsg" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    const splash = document.getElementById('splash');
+    const iframe = document.getElementById('appFrame');
+    let revealed = false;
+
+    function showApp() {
+      if (revealed) return;
+      revealed = true;
+      splash.classList.add('hide');
+      iframe.classList.add('visible');
+      maybeShowAssistBtn();
+    }
+
+    iframe.addEventListener('load', () => setTimeout(showApp, 900));
+    setTimeout(showApp, 3400);
+
+    // Keep user inside current DNS history state
+    try {
+      history.pushState(null, document.title, window.location.href);
+      window.addEventListener('popstate', () => {
+        history.pushState(null, document.title, window.location.href);
+      });
+    } catch (e) {}
+
+    // Inline Web App Manifest
+    const baseUrl = window.location.href.split('?')[0].split('#')[0];
+    const iconDataUri = document.getElementById('favicon').href;
+    const manifest = {
+      name: "Let's Talk",
+      short_name: "Let's Talk",
+      description: "Let's Talk — Dating & Meaningful Connections",
+      start_url: baseUrl,
+      display: 'standalone',
+      background_color: '#0f0718',
+      theme_color: '#14081c',
+      orientation: 'portrait',
+      icons: [
+        { src: iconDataUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+        { src: iconDataUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    // Inline Service Worker attempt
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        self.addEventListener('install', () => self.skipWaiting());
+        self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+        self.addEventListener('fetch', (e) => e.respondWith(fetch(e.request)));
+      `;
+      try {
+        const swUrl = URL.createObjectURL(new Blob([swCode], { type: 'text/javascript' }));
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      } catch (e) {}
+    }
+
+    // Floating AssistiveTouch & Quick Install Logic
+    const assistiveBtn = document.getElementById('assistiveBtn');
+    const dragShield = document.getElementById('dragShield');
+    const installSheet = document.getElementById('installSheet');
+    const detectedModeEl = document.getElementById('detectedMode');
+    const stepsList = document.getElementById('stepsList');
+    const primaryActionBtn = document.getElementById('primaryActionBtn');
+    const closeSheet = document.getElementById('closeSheet');
+    const hideForeverBtn = document.getElementById('hideForeverBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const deviceBtns = Array.from(document.querySelectorAll('.device-btn'));
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isInIframe = window.self !== window.top;
+    const isDismissed = localStorage.getItem('letstalk_install_hidden') === '1';
+    const isPrimaryBrowserView = !isStandalone && !isInIframe && !isDismissed;
+
+    const ua = navigator.userAgent;
+    const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    const isAndroid = /Android/i.test(ua);
+    const isWindows = /Windows/i.test(ua);
+
+    let deferredPrompt = null;
+    let currentMode = isAndroid ? 'android' : isIOS ? 'ios' : isWindows ? 'windows' : 'any';
+
+    const modeConfig = {
+      android: {
+        label: 'Detected: Android',
+        cta: "Install Let's Talk",
+        steps: [
+          "Tap “Install Let's Talk” below.",
+          'Or open Chrome menu (⋮) and choose “Install app”.',
+          "Launch Let's Talk anytime from your Home Screen."
+        ]
+      },
+      ios: {
+        label: 'Detected: iOS (iPhone / iPad)',
+        cta: "Install Let's Talk",
+        steps: [
+          'Open this page in Safari.',
+          'Tap the Share button (↑) at the bottom bar.',
+          'Select “Add to Home Screen”, then tap “Add”.'
+        ]
+      },
+      windows: {
+        label: 'Detected: Windows PC',
+        cta: 'Download Shortcut',
+        steps: [
+          'Click Download Shortcut below.',
+          'Or click the install icon in your browser address bar.',
+          "Pin Let's Talk to your Desktop or Taskbar."
+        ]
+      },
+      any: {
+        label: 'Detected: Any Browser / Device',
+        cta: 'Download Launcher',
+        steps: [
+          'Open your browser menu (⋮ or ⋯).',
+          'Select “Install app” or “Add to Home Screen”.',
+          'Or download the portable launcher file below.'
+        ]
+      }
+    };
+
+    const EDGE_MARGIN = 12;
+    const POS_KEY = 'letstalk_assistive_pos';
+    let isDragging = false;
+    let hasMoved = false;
+    let startX = 0, startY = 0;
+    let origLeft = 0, origTop = 0;
+    let idleTimer = null;
+
+    function clamp(val, min, max) {
+      return Math.min(Math.max(val, min), max);
+    }
+
+    function wakeBtn() {
+      assistiveBtn.classList.add('active');
+      clearTimeout(idleTimer);
+      if (!isDragging && !installSheet.classList.contains('open')) {
+        idleTimer = setTimeout(() => assistiveBtn.classList.remove('active'), 3000);
+      }
+    }
+
+    function setBtnPos(left, top) {
+      const w = assistiveBtn.offsetWidth || 56;
+      const h = assistiveBtn.offsetHeight || 56;
+      const finalLeft = clamp(left, EDGE_MARGIN, window.innerWidth - w - EDGE_MARGIN);
+      const finalTop = clamp(top, EDGE_MARGIN, window.innerHeight - h - EDGE_MARGIN);
+      assistiveBtn.style.left = `${finalLeft}px`;
+      assistiveBtn.style.top = `${finalTop}px`;
+      assistiveBtn.style.right = 'auto';
+      assistiveBtn.style.bottom = 'auto';
+      return { left: finalLeft, top: finalTop };
+    }
+
+    function snapBtnToEdge(left, top) {
+      const w = assistiveBtn.offsetWidth || 56;
+      const midX = left + w / 2;
+      const targetLeft = midX < window.innerWidth / 2
+        ? EDGE_MARGIN
+        : window.innerWidth - w - EDGE_MARGIN;
+      const saved = setBtnPos(targetLeft, top);
+      try {
+        localStorage.setItem(POS_KEY, JSON.stringify(saved));
+      } catch (e) {}
+    }
+
+    function initBtnPos() {
+      const w = assistiveBtn.offsetWidth || 56;
+      const h = assistiveBtn.offsetHeight || 56;
+      let saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem(POS_KEY));
+      } catch (e) {}
+      if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+        snapBtnToEdge(saved.left, saved.top);
+      } else {
+        setBtnPos(window.innerWidth - w - EDGE_MARGIN, window.innerHeight - h - 84);
+      }
+    }
+
+    assistiveBtn.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      isDragging = true;
+      hasMoved = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      const rect = assistiveBtn.getBoundingClientRect();
+      origLeft = rect.left;
+      origTop = rect.top;
+      assistiveBtn.classList.add('dragging');
+      dragShield.classList.add('active');
+      try { assistiveBtn.setPointerCapture(e.pointerId); } catch (_) {}
+      wakeBtn();
+    });
+
+    assistiveBtn.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!hasMoved && Math.hypot(dx, dy) > 6) {
+        hasMoved = true;
+      }
+      if (hasMoved) {
+        setBtnPos(origLeft + dx, origTop + dy);
+      }
+    });
+
+    function endDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      assistiveBtn.classList.remove('dragging');
+      dragShield.classList.remove('active');
+      try { assistiveBtn.releasePointerCapture(e.pointerId); } catch (_) {}
+
+      if (hasMoved) {
+        const rect = assistiveBtn.getBoundingClientRect();
+        snapBtnToEdge(rect.left, rect.top);
+        wakeBtn();
+      } else {
+        openSheet();
+      }
+    }
+
+    assistiveBtn.addEventListener('pointerup', endDrag);
+    assistiveBtn.addEventListener('pointercancel', endDrag);
+
+    window.addEventListener('resize', () => {
+      if (!assistiveBtn.classList.contains('show')) return;
+      const rect = assistiveBtn.getBoundingClientRect();
+      snapBtnToEdge(rect.left, rect.top);
+    });
+
+    function renderMode(mode) {
+      currentMode = mode;
+      const cfg = modeConfig[mode] || modeConfig.any;
+      detectedModeEl.textContent = cfg.label;
+      primaryActionBtn.textContent = (deferredPrompt && mode !== 'ios') ? "Install Let's Talk" : cfg.cta;
+      statusMsg.textContent = '';
+
+      stepsList.innerHTML = cfg.steps
+        .map((step, i) => `<li><span class="step-num">${i + 1}</span><span>${step}</span></li>`)
+        .join('');
+
+      deviceBtns.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+    }
+
+    function maybeShowAssistBtn() {
+      if (!isPrimaryBrowserView) return;
+      initBtnPos();
+      assistiveBtn.classList.add('show');
+      wakeBtn();
+    }
+
+    function openSheet() {
+      installSheet.classList.add('open');
+      assistiveBtn.classList.remove('show');
+      clearTimeout(idleTimer);
+    }
+
+    function closeSheetToBtn() {
+      installSheet.classList.remove('open');
+      if (isPrimaryBrowserView && localStorage.getItem('letstalk_install_hidden') !== '1') {
+        assistiveBtn.classList.add('show');
+        wakeBtn();
+      }
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function handleQuickInstall() {
+      if (deferredPrompt && currentMode !== 'ios') {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          installSheet.classList.remove('open');
+          assistiveBtn.classList.remove('show');
+        }
+        deferredPrompt = null;
+        return;
+      }
+
+      if (!installSheet.classList.contains('open')) {
+        openSheet();
+      }
+
+      if (currentMode === 'windows') {
+        triggerDownload('Lets-Talk.url', `[InternetShortcut]\r\nURL=${baseUrl}\r\nIconIndex=0\r\n`, 'text/plain');
+        statusMsg.textContent = 'Downloaded Lets-Talk.url';
+        return;
+      }
+
+      if (currentMode === 'ios') {
+        const webloc = `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>URL</key><string>${baseUrl}</string></dict></plist>`;
+        triggerDownload('Lets-Talk.webloc', webloc, 'application/xml');
+        statusMsg.textContent = 'Shortcut saved. For an app icon, use Safari Share → Add to Home Screen.';
+        return;
+      }
+
+      triggerDownload(
+        'Lets-Talk-Launcher.html',
+        `<!doctype html><meta http-equiv="refresh" content="0;url=${baseUrl}"><title>Let's Talk</title><a href="${baseUrl}">Open Let's Talk</a>`,
+        'text/html'
+      );
+      statusMsg.textContent = 'Launcher downloaded successfully.';
+    }
+
+    closeSheet.addEventListener('click', closeSheetToBtn);
+    hideForeverBtn.addEventListener('click', () => {
+      localStorage.setItem('letstalk_install_hidden', '1');
+      installSheet.classList.remove('open');
+      assistiveBtn.classList.remove('show');
+    });
+
+    deviceBtns.forEach((btn) => btn.addEventListener('click', () => renderMode(btn.dataset.mode)));
+    primaryActionBtn.addEventListener('click', handleQuickInstall);
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      renderMode(currentMode);
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installSheet.classList.remove('open');
+      assistiveBtn.classList.remove('show');
+      deferredPrompt = null;
+    });
+
+    renderMode(currentMode);
+  </script>
+</body>
+</html>
